@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container-fluid bg-info" style="height: 100vh;width: 100%;">
+    <h1 class="text-center text-success p-4">Know More About Countries!</h1>
+    <div class="d-flex flex-row justify-content-center align-items-center">
+    <input id="countryName" class="p-2 rounded" type="text" placeholder="Enter country name" style="height: 40px;width: 30%;">
+    <button onclick="getCountry()" class="btn bg-primary text-light ms-2"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+<div id="display" class="col-md-1 mt-3 mx-auto" style="width: 300px; ">
+       <div class="row border border-dark ">
+             <img class="img-fluid w-100" 
+            style="height:150px; object-fit:cover; border-radius:5px;padding: 2px;" 
+            src="" 
+            alt="Flag">
+        </div>
+        <div class="row fw-bold fs-2 border border-dark p-2 justify-content-center">Country</div>
+        <div class="row fw-light  border border-dark p-2 justify-content-center">Capital : </div>
+        <div class="row  fw-light border border-dark p-2 justify-content-center">Population : </div>
+        <div class="row  fw-light border border-dark p-2 justify-content-center">Timezone : </div>
+        <div class="row  fw-light border border-dark p-2 justify-content-center">Continent : </div>
+        <div class="row  fw-light border border-dark p-2 justify-content-center">Currency : </div>
+        <div class="row  fw-light border border-dark p-2 justify-content-center">Languauge : </div>
+        <div class="row  fw-light border border-dark p-2 text-center"><a href="">Click here to open in maps</a></div>
+
+    </div>    
+    </div>
+</body>
+<script>
+    async function getCountry(){
+    const cName = countryName.value;
+    const url=`https://restcountries.com/v3.1/name/${cName}?fullText=true`
+  try {
+        const response = await fetch(url);
+        console.log(response);
+        const data=await response.json();
+        console.log(data);
+         const country = data[0];
+        display.innerHTML=` <div class="row border border-dark ">
+             <img class="img-fluid w-100" 
+            style="height:150px; object-fit:cover; border-radius:5px;padding: 2px;" 
+            src="${country.flags.png}" 
+            alt="${country.flags.alt}">
+        </div>
+        <div class="row fw-bold fs-2 border border-dark p-2 justify-content-center">${country.name.common}</div>
+        <div class="row fw-light  border border-dark p-2 justify-content-center">Capital : ${country.capital[0]}</div>
+        <div class="row  fw-light border border-dark p-2 justify-content-center">Population : ${country.population} </div>
+        <div class="row  fw-light border border-dark p-2 justify-content-center">Timezone : ${country.timezones[0]}</div>
+        <div class="row  fw-light border border-dark p-2 justify-content-center">Continent : ${country.continents[0]}</div>
+        <div class="row  fw-light border border-dark p-2 justify-content-center">Currency : ${Object.values(country.currencies)[0].name} (${Object.values(country.currencies)[0].symbol})</div>
+        <div class="row  fw-light border border-dark p-2 justify-content-center">Languauge :${Object.values(country.languages).join(", ")}</div>
+        <div class="row  fw-light border border-dark p-2 text-center"><a href="${country.maps.googleMaps}">Click here to open in maps</a></div>
+
+    </div> 
+        `
+        
+        
+
+  }
+  catch (error) {
+        alert("Enter Valid Country Name")
+      }
+
+
+    }
+</script>
+</html>
